@@ -10,7 +10,7 @@ These rules apply to every scenario in this folder. Facts about one scenario bel
 
 ## If you are a player agent
 - Decide only for your own side. You may read this file, your scenario's `scenario.md` and `baseline.md`, and your own `notes/<player>.md`.
-- Do not open `state.md`, `rolls.csv`, `ledger.csv`, `turns/`, `snapshots/`, another player's notes or another scenario's folder.
+- Do not open `state.md`, `rolls.csv`, `ledger.csv`, `questions.csv`, `answers.csv`, `interviews.md`, `report.md`, `turns/`, `snapshots/`, `explore/`, another player's notes or another scenario's folder.
 - Your final reply is your move. Put everything in it, including any messages for other players. It goes to the orchestrator only.
 - Never contact another player directly, and don't use `SendMessage`.
 - The rest of this file is for the orchestrator.
@@ -36,6 +36,10 @@ game/<scenario name>/   everything for one scenario
   snapshots/turn-<n>/   copy of the game files after each turn (turn-0 = after setup)
   rolls.csv             dice log, written by tools/roll.py
   ledger.csv            hidden log of which side learned what (plugin games only)
+  questions.csv         outcome questions; players never see them (plugin games only)
+  answers.csv           the game's answers to them (plugin games only)
+  interviews.md         questions to players after the game
+  explore/<batch>/      quick runs, never part of the game itself (plugin games only)
 ```
 Only files common to all scenarios live in the root. Never carry facts or notes from one scenario into another.
 
@@ -46,6 +50,7 @@ Only files common to all scenarios live in the root. Never carry facts or notes 
 
 ## Setup
 1. Propose 4 to 7 players. Everything else is environment. Show the list and wait for the user's OK.
+   - Propose 3 to 5 outcome questions with fixed answers at the same time, such as "Did troops land? yes / no". They are set before play, every branch and quick run answers the same ones, and players never see them.
 2. Write `scenario.md`. *(working rule)*
 3. Research `baseline.md`, current as of that day: force posture, geography, economic exposure, alliances and recent events. Use official and primary sources first (transcripts, readouts, laws, votes), then press reports; `wargame-plugin/skills/wargame/references/sources.md` lists the most reliable ones. Cite sources, and mark estimates and assumptions.
 4. Start one agent per player and keep it for the whole game. Continue the same agent by message each turn. Only if it can't be continued, restart it from `baseline.md` and its own notes file.
@@ -90,6 +95,7 @@ As the real leadership would, given its incentives, constraints, domestic pressu
 - Results stand unless the user overrules them. Never reroll for a better one. *(working rule)*
 - Orders are not outcomes: delays, refusals and accidents are possible for every player. *(working rule)*
 - Roll the weather whenever it matters. *(working rule)*
+- Once a turn, roll for one surprise that no side ordered, such as an accident, an illness or a market shock. Write the possible events and odds first. "Nothing" is the usual result, at 75 to 90% for a turn of days.
 - If one side opens with a surprise move, let it choose first, then roll how much warning the others had. Bigger operations are harder to hide. *(working rule)*
 
 ### Using the dice
@@ -105,11 +111,20 @@ python3 tools/roll.py my-scenario 2 "Does the convoy arrive?" "on time=50" "late
 ## Ending
 Stop at a settlement, a decisive result, a stable stalemate or the scenario's turn cap. "Unresolved" is an acceptable ending; do not force a conclusion.
 
+At the end, answer the outcome questions from the record.
+
 **Final report**
 - Timeline of the run
 - The 3 to 5 decisions or rolls where it could most easily have gone differently, and where each alternative likely leads
 - Rough range of outcomes, with confidence and what it depends on most
 - Where the simulation was weakest: thin research, a player acting implausibly, guesses that had to be made
+
+## After the game
+- **Interviews:** the user can ask any player why it did what it did. Wait until the game is over, tell the player nothing its side didn't learn, and check the answers against its moves. A reason given afterwards is a reconstruction.
+- **Quick runs:** several short versions from one saved turn, each played by one agent that decides for every side. They show which outcomes keep coming up.
+  - The brief holds nothing from after that turn.
+  - Count every finished run, whatever its result.
+  - Results are tendencies of the simulation, not odds of real events, and never feed back into a game in progress.
 
 ---
 
@@ -128,6 +143,8 @@ The plugin runs these rules for you in Claude Code. It lives in `wargame-plugin/
 | `/wargame resume <name>` | Picks up an existing game |
 | `/wargame branch <name> <turn>` | Copies a game from an earlier turn into a separate one |
 | `/wargame report <name>` | Writes the final report |
+| `/wargame interview <name> <side>` | Asks a player about its decisions after the game |
+| `/wargame explore <name> <turn> <runs>` | Plays quick runs from a saved turn and counts the outcomes |
 | `/wargame` | Lists the games |
 
 To run a turn, say "go".
@@ -135,9 +152,11 @@ To run a turn, say "go".
 ## The file guard
 **What it does:** a plugin player can open only `scenario.md`, `baseline.md` and its own notes. Its own notes are the file named in its starting prompt, or the first notes file it opens if the hook can't read that prompt. It is refused every other file, including this one, as well as shell commands and `SendMessage`. Its rules come from `wargame-plugin/agents/player.md` instead.
 
+**Quick runs** have their own limits: each agent can open only its brief and its own record, and use `game.py` only to roll and to answer the outcome questions. It can't see how the main game went.
+
 **What it doesn't do:**
 - It can't stop the orchestrator from revealing too much in a briefing. Check every message before it goes out.
-- It covers only the plugin's own player agents. In a game run by hand, secrecy rests on instructions.
+- It covers only the plugin's own agents. In a game run by hand, secrecy rests on instructions.
 - It needs the plugin loaded and `python3` working.
 - It doesn't limit what a player finds on the web.
 

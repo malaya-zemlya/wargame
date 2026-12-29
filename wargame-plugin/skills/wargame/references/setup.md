@@ -18,8 +18,14 @@ Tell the user that each player is a separate agent that researches and then runs
 
 **Then wait for the user's OK.** If they change the list, show the new one briefly and carry on once they have clearly approved it.
 
+**Propose the outcome questions in the same message:** 3 to 5 questions that the game will answer at the end, each with a fixed list of answers, such as "Did US troops land? yes / no". They make it possible to compare this game with its branches and quick runs.
+- Start from the main question. Ask about what happened, not why, so that anyone reading the record would give the same answer. Avoid words that need judgement, such as "in dispute", or say in the question what counts.
+- The answers must not overlap and must cover every ending. Include "unresolved" where the game could stop first.
+- They are fixed once play starts, so that nobody picks questions to suit the result.
+- Players must never see them, because knowing what is measured could change how they play.
+
 ## 3. Create the game
-Run `game.py new SCENARIO`. If the name is taken, choose another; never overwrite. Fill in `scenario.md`.
+Run `game.py new SCENARIO`. If the name is taken, choose another; never overwrite. Fill in `scenario.md`. Record each approved outcome question with `game.py question SCENARIO "question" "answer" "answer"`, and keep them out of `scenario.md`, which players read.
 
 ## 4. Research the baseline
 Fill in `baseline.md`, current as of today, or as of the start point if that is in the past. Cover force posture, geography, economic exposure, alliances and recent events. Keep it to public facts, with a source for each and marks on estimates and assumptions.

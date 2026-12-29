@@ -12,7 +12,11 @@ game/<scenario name>/
   turns/turn-<n>.md     briefings, moves, rolls and results of each turn
   snapshots/turn-<n>/   copy of all of the above after each turn; turn-0 is after setup
   rolls.csv             dice log, written by game.py
+  questions.csv         outcome questions, fixed before play; players never see them
+  answers.csv           this game's answers to them, written at the end
   report.md             final report
+  interviews.md         questions to players after the game
+  explore/<batch>/      quick runs from one snapshot; never part of the game itself
 ```
 Each player gets only `scenario.md`, `baseline.md`, its own notes and its briefings. Claude Code enforces file access with a hook. Codex uses separate contexts and instructions. Check every message you send.
 
@@ -42,6 +46,7 @@ Players are language models, and they tend to be more careful and conciliatory t
 - Before each roll, write the possible results, rough odds, and reasons (historical analogues, force ratios, logistics, timing). Also write what an unlikely result would mean, so that its cause isn't invented afterwards.
 - Orders are not outcomes. Delays, refusals and accidents are possible for every side.
 - Roll only what could change a decision. Roll weather when it matters.
+- Once a turn, roll for a surprise that no side ordered. Most turns bring nothing. `play.md` says how.
 - If one side opens with a surprise, let it choose first, then roll how much warning the others had. Bigger operations are harder to hide. Only then brief the others.
 - Odds are your judgement, so say so. If long shots keep coming up, check whether your odds were too confident, but let results stand unless the user overrules them.
 - Don't present one separately rolled event as the cause of another unless you flag it as a ruling.

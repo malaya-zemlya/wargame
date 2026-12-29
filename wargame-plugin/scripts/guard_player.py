@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: the secrecy lock for wargame player agents.
+"""PreToolUse hook: the secrecy lock for wargame player and quick-run agents.
 
 A player may read its game's scenario.md and baseline.md, and read or write one
 notes file: the one its starting prompt names. If the prompt can't be read or
 doesn't name exactly one, the first it opens becomes its own. Every other file, and every other tool this hook is registered for, is refused.
-Calls from anything that isn't a wargame player are left alone.
+
+A quick-run agent may read its batch's brief.md, read and write files in its own
+run folder, and use game.py to roll, list the outcome questions and answer them.
+It never sees the game's own files, because knowing how the game went would shape
+the run. Calls from any other agent are left alone.
 """
-import json, os, re, sys
+import json, os, re, shlex, sys
 
 PLAYER = "wargame:player"
+RUNNER = "wargame:runner"
 
 
 def answer(decision, reason):
@@ -59,6 +64,58 @@ def assigned(call, agent):
     return None
 
 
+def claims(call):
+    """The folder and agent name under which this agent's files are recorded."""
+    folder = os.path.join(os.environ.get("CLAUDE_PLUGIN_DATA") or
+                          os.path.join(os.path.expanduser("~"), ".claude", "wargame-players"), "players")
+    return folder, re.sub(r"[^A-Za-z0-9_-]", "_", str(call.get("agent_id") or call.get("session_id") or "unknown"))
+
+
+def check_command(command, cwd):
+    """Return the run folder a quick-run command writes to, or None if it writes nothing."""
+    refuse = "a quick run may only use game.py to roll, list questions and answer them, one plain command at a time."
+    if re.search(r"[$`\\\n]", command):
+        deny(refuse + " Leave out $, backticks, backslashes and line breaks.")
+    try:
+        lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+        lexer.whitespace_split, lexer.commenters = True, ""
+        words = list(lexer)
+    except ValueError:
+        deny(refuse + " The quotes don't match.")
+    script = os.path.join(os.path.dirname(os.path.realpath(__file__)), "game.py")
+    if (len(words) < 4 or words[0] != "python3" or os.path.realpath(os.path.join(cwd, words[1])) != script
+            or words[2] not in ("roll", "questions", "answer") or any(re.fullmatch(r"[();<>|&]+", w) for w in words)):
+        deny(refuse)
+    if words[2] == "questions":
+        return None
+    given = {flag: words[i + 1] for i, flag in enumerate(words[:-1]) if flag in ("--batch", "--run")}
+    if len(given) != 2 or words.count("--batch") != 1 or words.count("--run") != 1:
+        deny("end the command with --batch and --run, so it goes into your run and not into the game.")
+    return os.path.realpath(os.path.join(cwd, "game", words[3], "explore", given["--batch"], "run-" + given["--run"]))
+
+
+def check_runner(call):
+    tool, given = call.get("tool_name", ""), call.get("tool_input") or {}
+    cwd = call.get("cwd") or os.getcwd()
+    if tool == "Bash":
+        run = check_command(given.get("command") or "", cwd)
+        if run is None:
+            answer("allow", "Wargame: outcome questions.")
+    elif tool in ("Read", "Write", "Edit"):
+        path = os.path.realpath(os.path.join(cwd, os.path.expanduser(given.get("file_path") or "")))
+        parts = path.split(os.sep)
+        if tool == "Read" and len(parts) > 5 and parts[-5] == "game" and parts[-3] == "explore" and parts[-1] == "brief.md":
+            answer("allow", "Wargame: the brief for this quick run.")
+        run = os.path.dirname(path)
+        if not (len(parts) > 6 and parts[-6] == "game" and parts[-4] == "explore" and parts[-1] == "run.md"):
+            deny("a quick run may open only its batch's brief.md and its own run.md.")
+    else:
+        deny(f"a quick run can't use {tool}.")
+    if claim(*claims(call), "run", run) != run:
+        deny("that belongs to another quick run.")
+    answer("allow", "Wargame: this quick run's own records.")
+
+
 def check(call):
     tool = call.get("tool_name", "")
     if tool == "SendMessage":
@@ -81,9 +138,7 @@ def check(call):
         deny("scenario.md and baseline.md are read-only for players. Send corrections to the orchestrator.")
 
     game = os.path.dirname(os.path.dirname(path)) if is_notes else os.path.dirname(path)
-    folder = os.path.join(os.environ.get("CLAUDE_PLUGIN_DATA") or
-                          os.path.join(os.path.expanduser("~"), ".claude", "wargame-players"), "players")
-    agent = re.sub(r"[^A-Za-z0-9_-]", "_", str(call.get("agent_id") or call.get("session_id") or "unknown"))
+    folder, agent = claims(call)
 
     if is_notes and not os.path.exists(os.path.join(folder, f"{agent}.notes")):
         own = assigned(call, agent)
@@ -102,11 +157,13 @@ def main():
     call = {}
     try:
         call = json.load(sys.stdin)
+        if call.get("agent_type") == RUNNER:
+            check_runner(call)
         if call.get("agent_type") != PLAYER:
             sys.exit(0)
         check(call)
     except Exception as e:  # an unexpected fault must not open the files to a player
-        if not call or call.get("agent_type") == PLAYER:
+        if not call or call.get("agent_type") in (PLAYER, RUNNER):
             deny(f"the secrecy check failed ({type(e).__name__}), so the call was refused.")
 
 

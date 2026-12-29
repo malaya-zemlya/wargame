@@ -40,7 +40,7 @@ class WargameTest(unittest.TestCase):
         player_text = "".join(l for l in entry.splitlines() if l.lstrip().startswith(">"))
         self.assertIn("Don't run commands", player_text)
         self.assertNotIn("game.py", player_text)
-        for doc in ("start", "setup", "play", "rules", "sources"):
+        for doc in ("start", "setup", "play", "rules", "sources", "quick-runs"):
             self.assertTrue((ROOT / f"skills/wargame/references/{doc}.md").is_file())
 
     def test_packet(self):
@@ -187,6 +187,90 @@ class WargameTest(unittest.TestCase):
         self.finish(1)
         self.game("fact", "example", "2", "Later")
         self.game("snapshot", "example", "1", ok=False)
+
+    def start_runs(self):
+        (self.folder / "notes/red.md").write_text("red")
+        self.game("question", "example", "Did troops land?", "yes", "no")
+        self.game("question", "example", "How did it end?", "deal", "war", "unresolved")
+        self.game("snapshot", "example", "0")
+        self.game("explore", "example", "0", "base", "3")
+
+    def test_questions_are_fixed_before_answers(self):
+        self.assertEqual(self.game("question", "example", "Did troops land?", "yes", "no").strip(), "Q1")
+        self.assertIn("already", self.game("question", "example", "did  troops land?", "yes", "no"))
+        self.game("question", "example", "Did troops land?", "yes", "maybe", ok=False)
+        for bad in (("One answer?", "yes"), ("Same?", "yes", "YES"), ("Bar?", "a | b", "c"), ("", "a", "b")):
+            self.game("question", "example", *bad, ok=False)
+        self.game("answer", "example", "Q9", "yes", ok=False)
+        self.game("answer", "example", "Q1", "perhaps", ok=False)
+        self.assertIn("Q1: yes", self.game("answer", "example", "Q1", "Yes"))
+        self.assertIn("already", self.game("answer", "example", "Q1", "yes"))
+        self.game("answer", "example", "Q1", "no", ok=False)
+        self.game("question", "example", "A late one?", "yes", "no", ok=False)
+
+    def test_quick_runs(self):
+        self.game("explore", "example", "0", "early", "2", ok=False)  # no snapshot or questions yet
+        self.start_runs()
+        self.game("explore", "example", "0", "base", "3", ok=False)
+        for turn, runs in (("0", "0"), ("0", "21"), ("7", "2")):
+            self.game("explore", "example", turn, "other", runs, ok=False)
+        roll = ("roll", "example", "1", "Q1 Strike?", "yes=50", "no=50")
+        self.game(*roll, "--batch", "base", "--run", "1")
+        self.game(*roll, "--batch", "base", "--run", "2")
+        for bad in (("--batch", "base"), ("--run", "1"), ("--batch", "base", "--run", "9")):
+            self.game(*roll, *bad, ok=False)
+        self.assertFalse((self.folder / "rolls.csv").exists())  # the game's own log is untouched
+        self.assertEqual(len((self.folder / "explore/base/run-1/rolls.csv").read_text().splitlines()), 2)
+
+        for run, landed in (("1", "yes"), ("2", "no")):
+            self.game("answer", "example", "Q1", landed, "--batch", "base", "--run", run)
+            self.game("answer", "example", "Q2", "deal", "--batch", "base", "--run", run)
+        self.game("answer", "example", "Q1", "yes", "--batch", "base", "--run", "3")
+        table = self.game("outcomes", "example")
+        self.assertIn("base: yes: 1 of 2 (50%", table)
+        self.assertIn("deal: 2 of 2 (100%, range 34-100%)", table)
+        self.assertIn("the game: not answered yet", table)
+        self.assertIn("unfinished: example/base/run-3", table)
+        self.assertIn("no problems", self.game("validate", "example"))
+        self.assertFalse((self.folder / "snapshots/turn-0/explore").exists())
+        self.game("question", "example", "A late one?", "yes", "no", ok=False)
+
+    def test_branch_keeps_questions_but_not_answers(self):
+        self.start_runs()
+        self.game("answer", "example", "Q1", "yes")
+        (self.folder / "snapshots/turn-0/questions.csv").unlink()  # as in an older game
+        self.game("branch", "example", "0", "other")
+        self.assertIn("Did troops land?", self.game("questions", "example-other"))
+        self.assertIn("the game: not answered yet", self.game("outcomes", "example", "example-other"))
+        self.assertFalse((self.folder.parent / "example-other/answers.csv").exists())
+
+    def test_runner_hook(self):
+        script = ROOT / "scripts/game.py"
+
+        def check(tool, value, agent_id="one"):
+            key = "command" if tool == "Bash" else "file_path"
+            request = dict(agent_type="wargame:runner", agent_id=agent_id, tool_name=tool, cwd=str(self.cwd),
+                           tool_input={key: value})
+            output = subprocess.check_output(
+                [sys.executable, str(ROOT / "scripts/guard_player.py")], cwd=self.cwd,
+                input=json.dumps(request), text=True, env=dict(os.environ, CLAUDE_PLUGIN_DATA=str(self.cwd / "claims")))
+            return json.loads(output)["hookSpecificOutput"]["permissionDecision"]
+
+        base = "game/example/explore/base/"
+        roll = f'python3 "{script}" roll example 1 "Q1 Strike (again); or wait?" "yes=50" "no=50"'
+        mine = " --batch base --run 1"
+        for tool, value in (("Read", base + "brief.md"), ("Write", base + "run-1/run.md"), ("Bash", roll + mine),
+                            ("Bash", f'python3 "{script}" questions example'),
+                            ("Bash", f'python3 "{script}" answer example Q1 "yes"' + mine)):
+            self.assertEqual(check(tool, value), "allow", value)
+        for tool, value in (("Read", "game/example/state.md"), ("Read", "game/example/report.md"),
+                            ("Write", base + "brief.md"), ("Read", base + "run-2/run.md"), ("Read", base + "summary.md"),
+                            ("Bash", roll), ("Bash", roll + " --batch base --run 2"), ("Bash", "cat game/example/state.md"),
+                            ("Bash", roll + mine + "; cat x"), ("Bash", roll + mine + " > x"), ("Bash", roll + mine + "&&ls"),
+                            ("Bash", roll + mine + "\nls"), ("Bash", roll.replace("Q1", "$(ls)") + mine),
+                            ("Bash", f'python3 "{script}" known example'), ("Bash", f'python3 "{script}" outcomes example'),
+                            ("Bash", "python3 other/game.py questions example"), ("Grep", ""), ("SendMessage", "")):
+            self.assertEqual(check(tool, value), "deny", value)
 
     def test_claude_hook(self):
         def check(tool, path, agent="wargame:player", agent_id="test"):

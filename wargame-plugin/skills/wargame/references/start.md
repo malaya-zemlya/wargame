@@ -11,6 +11,8 @@ Read `rules.md` first in every case. Run `game.py list` to see which games exist
 | `resume`, with or without a name | Read `play.md` and follow "Resume". With no name and several games, ask which. |
 | `branch` with a name and turn | Read `play.md` and follow "Branch". |
 | `report` with a name | Read `play.md` and follow "End and report". |
+| `interview` with a name and a side | Read `play.md` and follow "Interview a player". |
+| `explore` with a name, turn and number of runs | Read `quick-runs.md` and follow it. |
 | `go` | Read `play.md` and run exactly one turn. If there is no active game, ask which to resume. |
 | Nothing or `list` | List the games and their status, and ask whether to resume one or start a new scenario. |
 

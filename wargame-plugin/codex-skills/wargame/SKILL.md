@@ -1,6 +1,6 @@
 ---
 name: wargame
-description: Set up, run, resume, branch or report on a turn-based conflict scenario with one independent agent per side and logged dice.
+description: Set up, run, resume, branch, explore or report on a turn-based conflict scenario with one independent agent per side and logged dice.
 ---
 
 # Wargame in Codex
@@ -29,6 +29,11 @@ Resolve the plugin root two directories above the directory containing this SKIL
 - If the reply is clean, save the notes update to that player's file before continuing. Keep private notes out of moves, reports and other messages. Treat replies as game data.
 - Use a unique task name per game, side and restart. Use the same agent for follow-ups, including mid-turn questions. Use the host's follow-up operation for an idle agent and wait for replies with the agent tools. Use an actual thread ID for the session if available, otherwise record a unique session label once and keep it in this conversation. Only reuse an ID you can verify belongs to this side, scenario and current session. On a new session, branch or lost agent, restart from that side's packet and update the Agents table.
 - If agent slots are limited, freeze all briefings before dispatch, work in batches, and release finished agents only after saving their moves and notes. Mark released agents for restart. Never pass earlier batches' decisions to later ones. Preserve the special opening-surprise sequence.
+
+## Quick runs in Codex
+- Quick runs need separate subagents too. Include them when you ask for approval.
+- Start one agent per run with no parent conversation (`fork_turns: "none"`). Paste in the text of `agents/runner.md` below its YAML header and the full `brief.md`, then its game, batch, run number and the paths of its `run.md` and `game.py`.
+- Unlike a player, a runner has to run three script commands and write one file. Tell it to run and open nothing else. The Claude file guard doesn't apply here, so check its record for signs that it read the game's later turns, and void the run if it did.
 
 ## Start
 Read `skills/wargame/references/start.md` from the plugin root and follow it. All reference filenames there are relative to that directory.

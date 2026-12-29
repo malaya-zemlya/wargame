@@ -4,7 +4,7 @@
   game.py list
   game.py new SCENARIO
   game.py packet SCENARIO PLAYER [--setup] [--section role|scenario|baseline|notes]
-  game.py roll SCENARIO TURN "question" "outcome=weight" "outcome=weight" ...
+  game.py roll SCENARIO TURN "question" "outcome=weight" "outcome=weight" ... [--batch BATCH --run N]
   game.py snapshot SCENARIO TURN
   game.py branch SCENARIO TURN BRANCH [--current-scenario]
   game.py validate SCENARIO
@@ -12,6 +12,14 @@
   game.py learn SCENARIO TURN FACT SIDES believes|suspects|rejects "how"
   game.py known SCENARIO [SIDE] [--since TURN]
   game.py rename-player SCENARIO OLD NEW
+  game.py question SCENARIO "outcome question" "answer" "answer" ...
+  game.py questions SCENARIO
+  game.py answer SCENARIO QUESTION "answer" [--batch BATCH --run N]
+  game.py explore SCENARIO TURN BATCH RUNS
+  game.py outcomes SCENARIO [SCENARIO ...]
+
+Outcome questions are fixed before play and answered once per game and once per quick run.
+Quick runs live in game/SCENARIO/explore/BATCH/run-N/ and never touch the game's own records.
 
 The ledger (fact, learn, known) is hidden from players. SIDES is "all" or notes filenames
 without .md, separated by commas. A side that believes a --false statement is wrong about it.
@@ -19,13 +27,16 @@ without .md, separated by commas. A side that believes a --false statement is wr
 A roll is identified by its turn and question: asking again returns the logged result.
 """
 from pathlib import Path
-import argparse, csv, datetime, os, re, secrets, shutil, sys
+import argparse, csv, datetime, math, os, re, secrets, shutil, sys
 
 TEMPLATES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "templates")
 HEADER = ["utc", "turn", "question", "odds", "roll_1_100", "result"]
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 LEDGER = ["utc", "turn", "fact", "truth", "side", "belief", "text"]
-SAVED = ["scenario.md", "baseline.md", "state.md", "rolls.csv", "ledger.csv", "notes", "turns"]
+QUESTIONS = ["utc", "number", "question", "answers"]
+ANSWERS = ["utc", "number", "answer"]
+MAX_RUNS = 20
+SAVED = ["scenario.md", "baseline.md", "state.md", "rolls.csv", "ledger.csv", "questions.csv", "notes", "turns"]
 
 
 def name(text):
@@ -102,6 +113,46 @@ def add_rows(folder, file, header, rows):
         if is_new:
             out.writerow(header)
         out.writerows([now, *row] for row in rows)
+
+
+def same(text):
+    """Text with case and spacing evened out, for comparing questions and answers."""
+    return " ".join(text.split()).casefold()
+
+
+def record_folder(a):
+    """The folder a roll or answer belongs to: the game's own, or one quick run's."""
+    path = existing(a.root, a.scenario)
+    if a.batch is None and a.run_number is None:
+        return path
+    if a.batch is None or a.run_number is None:
+        sys.exit("give both --batch and --run, or neither; nothing recorded")
+    path = os.path.join(path, "explore", a.batch, f"run-{a.run_number}")
+    if not os.path.isdir(path):
+        sys.exit(f"no quick run {path}; nothing recorded")
+    return path
+
+
+def questions_in(folder):
+    """Return (questions as {number: (text, [answers])}, problems)."""
+    rows, bad = rows_in(folder, "questions.csv", QUESTIONS)
+    return {int(r["number"]): (r["question"], r["answers"].split(" | ")) for r in rows}, bad
+
+
+def answers_in(folder):
+    rows, bad = rows_in(folder, "answers.csv", ANSWERS)
+    return {int(r["number"]): r["answer"] for r in rows}, bad
+
+
+def batches_in(path):
+    """Return {batch: [run folders in order]}."""
+    top, found = os.path.join(path, "explore"), {}
+    for batch in sorted(os.listdir(top)) if os.path.isdir(top) else []:
+        folder = os.path.join(top, batch)
+        if os.path.isdir(folder):
+            runs = [e for e in os.listdir(folder) if re.fullmatch(r"run-\d+", e)]
+            found[batch] = [os.path.join(folder, e) for e in sorted(runs, key=lambda e: int(e[4:]))]
+    return found
 
 
 def sides_in(folder):
@@ -221,7 +272,7 @@ def cmd_packet(a):
 
 
 def cmd_roll(a):
-    path = existing(a.root, a.scenario)
+    path = record_folder(a)
     pairs = []
     for o in a.outcomes:
         label, sep, weight = o.rpartition("=")
@@ -237,7 +288,6 @@ def cmd_roll(a):
     rows, bad = rolls_in(path)
     if bad:
         sys.exit(f"{'; '.join(bad)}; nothing rolled")
-    same = lambda text: " ".join(text.split()).casefold()
     for row in rows:
         if int(row["turn"]) == a.turn and same(row["question"]) == same(a.question):
             if row["odds"] != odds:
@@ -300,6 +350,9 @@ def cmd_branch(a):
         shutil.copy2(os.path.join(path, "scenario.md"), dest)
         # The branch's own snapshot gets no copy, so it still shows what is missing.
         print("WARNING: scenario.md is the current one. Remove later rulings from it before starting players.")
+    # Older snapshots have no questions. A branch keeps the game's, so the two can be compared.
+    if not os.path.exists(os.path.join(dest, "questions.csv")) and os.path.exists(os.path.join(path, "questions.csv")):
+        copy(os.path.join(path, "questions.csv"), dest)
     for sub in ("notes", "turns"):
         os.makedirs(os.path.join(dest, sub), exist_ok=True)
     copy(source, os.path.join(dest, "snapshots", f"turn-{a.turn}"))
@@ -321,12 +374,13 @@ def cmd_validate(a):
             found += [f"{label} for turn {n} is missing" for n in range(numbers[0], numbers[-1]) if n not in numbers]
     seen = set()
     for r in rolls_in(path)[0]:
-        key = (r["turn"], " ".join(r["question"].split()).casefold())
+        key = (r["turn"], same(r["question"]))
         if key in seen:
             found.append(f"turn {r['turn']} rolled twice: {r['question']}")
         seen.add(key)
     for n in saved:
         found += [f"snapshot turn-{n}: {p}" for p in problems_at(os.path.join(path, "snapshots", f"turn-{n}"), n, saved=True)]
+    found += questions_in(path)[1] + answers_in(path)[1]
     if found:
         print("\n".join(found))
         sys.exit(f"{len(found)} problem(s) in {a.scenario}; nothing changed")
@@ -424,10 +478,131 @@ def cmd_rename_player(a):
           "player from its notes. Snapshots keep the old name.")
 
 
+def cmd_question(a):
+    path = existing(a.root, a.scenario)
+    questions, bad = questions_in(path)
+    text, answers = " ".join(a.text.split()), [" ".join(x.split()) for x in a.answers]
+    if len(answers) < 2 or not text or not all(answers) or len({same(x) for x in answers}) != len(answers):
+        bad.append("give a question and at least two different answers")
+    if any("|" in x for x in answers):
+        bad.append("an answer can't contain |")
+    for number, (asked, allowed) in questions.items():
+        if same(asked) == same(text):
+            if allowed != answers:
+                sys.exit(f"Q{number} already asks this with other answers; nothing recorded")
+            print(f"Q{number} (already recorded)")
+            return
+    folders = [path] + [run for runs in batches_in(path).values() for run in runs]
+    if any(os.path.exists(os.path.join(f, "answers.csv")) for f in folders):
+        bad.append("some questions are already answered, so the list is fixed")
+    if bad:
+        sys.exit(f"{'; '.join(bad)}; nothing recorded")
+    number = max(questions, default=0) + 1
+    add_rows(path, "questions.csv", QUESTIONS, [[number, text, " | ".join(answers)]])
+    print(f"Q{number}")
+
+
+def cmd_questions(a):
+    questions, bad = questions_in(existing(a.root, a.scenario))
+    if bad or not questions:
+        sys.exit("; ".join(bad) or f"no outcome questions in {a.scenario}")
+    for number, (text, answers) in questions.items():
+        print(f"Q{number} {text}\n    {' | '.join(answers)}")
+
+
+def cmd_answer(a):
+    folder = record_folder(a)
+    questions, bad = questions_in(existing(a.root, a.scenario))
+    given, worse = answers_in(folder)
+    bad += worse
+    m = re.fullmatch(r"[Qq]?(\d+)", a.question)
+    number = int(m.group(1)) if m else 0
+    if number not in questions:
+        bad.append(f"no question {a.question}")
+    if bad:
+        sys.exit(f"{'; '.join(bad)}; nothing recorded")
+    answer = next((x for x in questions[number][1] if same(x) == same(a.answer)), None)
+    if answer is None:
+        sys.exit(f"'{a.answer}' isn't an answer to Q{number} ({' | '.join(questions[number][1])}); nothing recorded")
+    if number in given:
+        if given[number] != answer:
+            sys.exit(f"Q{number} is already answered: {given[number]}; nothing recorded")
+        print(f"Q{number}: {answer} (already recorded)")
+        return
+    add_rows(folder, "answers.csv", ANSWERS, [[number, answer]])
+    print(f"Q{number}: {answer}")
+
+
+def cmd_explore(a):
+    path = existing(a.root, a.scenario)
+    source, dest = os.path.join(path, "snapshots", f"turn-{a.turn}"), os.path.join(path, "explore", a.batch)
+    questions, bad = questions_in(path)
+    if not os.path.isdir(source):
+        bad.append(f"no snapshot {source}")
+    if not questions:
+        bad.append("there are no outcome questions yet, so runs couldn't be compared (see question)")
+    if not 1 <= a.runs <= MAX_RUNS:
+        bad.append(f"a batch has 1 to {MAX_RUNS} runs")
+    if os.path.exists(dest):
+        bad.append(f"{dest} already exists")
+    if bad:
+        sys.exit(f"{'; '.join(bad)}; nothing done")
+    for n in range(1, a.runs + 1):
+        os.makedirs(os.path.join(dest, f"run-{n}"))
+    shutil.copy(os.path.join(TEMPLATES, "brief.md"), os.path.join(dest, "brief.md"))
+    print(f"created {dest} with {a.runs} run(s). Write its brief.md from {source}")
+
+
+def share(k, n):
+    """k of n as text, with the 95% Wilson interval, which stays sensible for small n."""
+    z, p = 1.96, k / n
+    mid, half = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    low, high = (mid - half) / (1 + z * z / n), (mid + half) / (1 + z * z / n)
+    return f"{k} of {n} ({100 * p:.0f}%, range {100 * low:.0f}-{100 * high:.0f}%)"
+
+
+def cmd_outcomes(a):
+    unfinished = []
+    for scenario in a.scenarios:
+        path = existing(a.root, scenario)
+        questions, bad = questions_in(path)
+        if bad or not questions:
+            sys.exit("; ".join(bad) or f"no outcome questions in {scenario}")
+        own, bad = answers_in(path)
+        done = {}
+        for batch, runs in batches_in(path).items():
+            done[batch] = []
+            for run in runs:
+                given, worse = answers_in(run)
+                bad += [f"{batch}/{os.path.basename(run)}: {p}" for p in worse]
+                if set(given) == set(questions):
+                    done[batch].append(given)
+                else:
+                    unfinished.append(f"{scenario}/{batch}/{os.path.basename(run)}")
+        if bad:
+            sys.exit("; ".join(bad))
+        print(f"{scenario}")
+        for number, (text, answers) in questions.items():
+            print(f"\n  Q{number} {text}\n    the game: {own.get(number, 'not answered yet')}")
+            for batch, finished in done.items():
+                counts = [(x, sum(g[number] == x for g in finished)) for x in answers]
+                shown = [f"{x}: {share(k, len(finished))}" for x, k in counts if k] or ["no finished runs"]
+                print(f"    {batch}: " + "; ".join(shown))
+        print()
+    if unfinished:
+        print("NOT COUNTED, unfinished: " + ", ".join(unfinished))
+    print("Ranges cover chance between runs only. They say nothing about how well the model matches reality.")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--root", default=".", help="folder that holds game/ (default: current folder)")
     s = p.add_subparsers(dest="cmd", required=True)
+
+    def in_run(c):
+        c.add_argument("--batch", type=name, help="record in this batch of quick runs")
+        c.add_argument("--run", type=turn_number, dest="run_number", help="which run of the batch")
+
     s.add_parser("list").set_defaults(run=cmd_list)
     c = s.add_parser("new"); c.add_argument("scenario", type=name); c.set_defaults(run=cmd_new)
     c = s.add_parser("packet", help="read one player's role, shared files and own notes")
@@ -437,7 +612,7 @@ def main():
     c.add_argument("--section", choices=["role", "scenario", "baseline", "notes"])
     c.set_defaults(run=cmd_packet)
     c = s.add_parser("roll"); c.add_argument("scenario", type=name); c.add_argument("turn", type=turn_number)
-    c.add_argument("question"); c.add_argument("outcomes", nargs="+"); c.set_defaults(run=cmd_roll)
+    c.add_argument("question"); c.add_argument("outcomes", nargs="+"); in_run(c); c.set_defaults(run=cmd_roll)
     c = s.add_parser("snapshot"); c.add_argument("scenario", type=name); c.add_argument("turn", type=turn_number)
     c.set_defaults(run=cmd_snapshot)
     c = s.add_parser("branch"); c.add_argument("scenario", type=name); c.add_argument("turn", type=turn_number)
@@ -464,6 +639,20 @@ def main():
     c = s.add_parser("rename-player", help="move an older game's notes file to a valid name")
     c.add_argument("scenario", type=name); c.add_argument("old", help="current filename without .md")
     c.add_argument("new", type=name); c.set_defaults(run=cmd_rename_player)
+    c = s.add_parser("question", help="fix an outcome question and its possible answers")
+    c.add_argument("scenario", type=name); c.add_argument("text"); c.add_argument("answers", nargs="+")
+    c.set_defaults(run=cmd_question)
+    c = s.add_parser("questions", help="list the outcome questions")
+    c.add_argument("scenario", type=name); c.set_defaults(run=cmd_questions)
+    c = s.add_parser("answer", help="answer an outcome question for the game or for one quick run")
+    c.add_argument("scenario", type=name); c.add_argument("question"); c.add_argument("answer")
+    in_run(c); c.set_defaults(run=cmd_answer)
+    c = s.add_parser("explore", help="create folders for a batch of quick runs from a snapshot")
+    c.add_argument("scenario", type=name); c.add_argument("turn", type=turn_number)
+    c.add_argument("batch", type=name); c.add_argument("runs", type=turn_number)
+    c.set_defaults(run=cmd_explore)
+    c = s.add_parser("outcomes", help="compare answers across games, branches and quick runs")
+    c.add_argument("scenarios", type=name, nargs="+"); c.set_defaults(run=cmd_outcomes)
     a = p.parse_args()
     a.root = os.path.abspath(a.root)
     a.run(a)

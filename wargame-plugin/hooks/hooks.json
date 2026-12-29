@@ -1,5 +1,5 @@
 {
-  "description": "Limits wargame player agents to the shared files and their own notes. Does nothing for any other agent.",
+  "description": "Limits wargame player agents to the shared files and their own notes, and quick-run agents to their brief and own record. Does nothing for any other agent.",
   "hooks": {
     "PreToolUse": [
       {

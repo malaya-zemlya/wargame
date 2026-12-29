@@ -1,7 +1,7 @@
 {
   "name": "wargame",
   "displayName": "Wargame",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Turn-based conflict wargames: researches a scenario, runs one persistent agent per side with separate knowledge, and adjudicates with logged dice.",
   "author": { "name": "Wargame plugin author" },
   "keywords": ["wargame", "simulation", "scenario", "multi-agent"]

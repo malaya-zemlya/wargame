@@ -43,8 +43,20 @@ Type these in chat. Replace the sample scenario, name and turn as needed.
 | `$wargame:wargame resume example` | `/wargame resume example` | Resume without advancing |
 | `$wargame:wargame branch example 2` | `/wargame branch example 2` | Create a separate game from snapshot 2 |
 | `$wargame:wargame report example` | `/wargame report example` | Write a report |
+| `$wargame:wargame interview example red` | `/wargame interview example red` | Ask a side why it did what it did |
+| `$wargame:wargame explore example 2 8` | `/wargame explore example 2 8` | Play 8 quick runs from snapshot 2 |
 
 **Switching hosts.** Finish saving in the first host, then resume in the same project directory in the other host. Players restart from their own notes and the shared files. Agent IDs are session-specific. Avoid running two orchestrators on the same game at once.
+
+## Comparing outcomes
+
+One game is one path. Three features help you see past it:
+
+- **Outcome questions.** You approve 3 to 5 at setup, each with fixed answers, such as "Did troops land? yes / no". Every game, branch and quick run answers the same ones. Players never see them.
+- **Quick runs.** `explore` plays several short versions from a saved turn and counts the answers. One agent plays every side in a run, so runs are cruder than a game. They show tendencies of the simulation, not the odds of real events.
+- **Surprise roll.** Once a turn, dice decide whether something happens that no side ordered. Usually nothing does.
+
+After a game you can also **interview** any side about its decisions. Repeated runs and fixed outcome questions were inspired by [Snow Globe](https://github.com/IQTLabs/snowglobe) from IQT Labs. No code was taken from it.
 
 ## Sample game
 
@@ -62,11 +74,12 @@ Run these from the folder that holds `game/`.
 - **Snapshots** are refused if the turn isn't marked complete, the previous snapshot is missing or later records are present.
 - **Rolls** are identified by turn and question. Asking again returns the logged result. Rewording the question makes a new roll.
 - **The ledger** (`fact`, `learn`, `known`) is a hidden record of which side learned what, when and how. `game.py known NAME SIDE` shows the orchestrator what a side knows, gets wrong and doesn't have, for checking a briefing. It spoils the game if you play without wanting to see hidden facts.
+- **Outcomes** (`question`, `answer`, `outcomes`) are counted by `game.py outcomes NAME`. Add more names to compare branches. The question list can't change once anything is answered.
 - **Branching** from an old snapshot without `scenario.md` needs `--current-scenario`, because the current file can reveal later rulings.
 
 ## Maintenance
 
-- Change the game rules in `skills/wargame/references/` and player behavior in `agents/player.md`. The host entry points are `skills/wargame/SKILL.md` and `codex-skills/wargame/SKILL.md`.
+- Change the game rules in `skills/wargame/references/` and player behavior in `agents/player.md`. Quick runs use `agents/runner.md`. The host entry points are `skills/wargame/SKILL.md` and `codex-skills/wargame/SKILL.md`.
 - Project-specific game rules in `CLAUDE.md` apply to both hosts where compatible. Codex also respects `AGENTS.md`. Keep host-specific tool instructions in the entry points.
 - Run offline tests from the plugin folder with `python3 -B -m unittest discover -s tests -v`. They use temporary games. They don't start real agents, so test a change to player handling in each host too.
 

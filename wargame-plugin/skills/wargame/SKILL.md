@@ -1,7 +1,7 @@
 ---
 name: wargame
-description: Set up, run, resume or branch a turn-based wargame of a conflict scenario, with one persistent agent per side and logged dice.
-argument-hint: '"scenario" | resume [name] | branch <name> <turn> | report <name>'
+description: Set up, run, resume, branch or explore a turn-based wargame of a conflict scenario, with one persistent agent per side and logged dice.
+argument-hint: '"scenario" | resume [name] | branch <name> <turn> | report <name> | interview <name> <side> | explore <name> <turn> <runs>'
 disable-model-invocation: true
 allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/game.py" *)
 ---
@@ -14,6 +14,7 @@ The user typed: $ARGUMENTS
 - Rules: `${CLAUDE_PLUGIN_ROOT}/skills/wargame/references/rules.md`
 - Setup steps: `${CLAUDE_PLUGIN_ROOT}/skills/wargame/references/setup.md`
 - Turn, resume, branch and report steps: `${CLAUDE_PLUGIN_ROOT}/skills/wargame/references/play.md`
+- Quick-run steps: `${CLAUDE_PLUGIN_ROOT}/skills/wargame/references/quick-runs.md`
 - Reliable sources, most official first: `${CLAUDE_PLUGIN_ROOT}/skills/wargame/references/sources.md`
 - Turn file template: `${CLAUDE_PLUGIN_ROOT}/templates/turn.md`
 - Game script, called `game.py` in those files. Run it from the folder that holds `game/`, written exactly like this:
@@ -27,5 +28,10 @@ Games live in `game/<scenario name>/` under the current folder. If the folder ha
 - If that type isn't available, stop and tell the user the plugin didn't load properly. Another agent type would run without the secrecy lock.
 - Use SendMessage with the saved agent ID for every follow-up. If necessary, load SendMessage with ToolSearch. Only reuse agents from this Claude session and this game. Restart missing agents as `wargame:player`.
 - Players run in the background. End your turn if you are only waiting and carry on when they finish.
+
+## Quick runs in Claude Code
+- Start one Agent per run with `subagent_type` `wargame:runner`, all in a single message. Give each the full paths of `brief.md`, its own `run.md` and `game.py`, plus its game, batch and run number.
+- The plugin's hook limits a runner to its brief, its own `run.md` and three `game.py` commands. If that type isn't available, stop and tell the user, as for players.
+- A runner is finished after one reply. Don't reuse it for another run.
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/wargame/references/start.md` and follow it.
