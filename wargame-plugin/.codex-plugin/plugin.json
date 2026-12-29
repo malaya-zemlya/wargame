@@ -1,0 +1,15 @@
+{
+  "name": "wargame",
+  "version": "0.4.2",
+  "description": "Run turn-based conflict scenarios with separate player agents, logged dice and resumable games.",
+  "author": { "name": "Wargame plugin author" },
+  "keywords": ["wargame", "simulation", "scenario", "multi-agent"],
+  "skills": "./codex-skills/",
+  "hooks": {"hooks": {}},
+  "interface": {
+    "displayName": "Wargame",
+    "shortDescription": "Run a turn-based scenario with one agent per side",
+    "category": "Productivity",
+    "defaultPrompt": ["List my wargames", "Set up a new wargame", "Resume a wargame"]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "wargame-local",
+  "description": "Local marketplace holding the wargame plugin",
+  "owner": { "name": "Wargame plugin author" },
+  "plugins": [
+    {
+      "name": "wargame",
+      "source": "./",
+      "description": "Turn-based conflict wargames with one persistent agent per side"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+utc,turn,question,odds,roll_1_100,result
+2026-12-28T23:59:12+00:00,0,H1 What was in the struck warehouses?,"small recon and light-attack drones 45%; plus long-range one-way attack drones or kits 30%; mostly ordinary goods, few drones 15%; also anti-ship missiles or torpedoes 10%",95,also anti-ship missiles or torpedoes
+2026-12-28T23:59:13+00:00,0,H2 How much was destroyed?,"most 60%; about half 25%; little, moved first 15%",29,most
+2026-12-28T23:59:13+00:00,0,H4 Who in Havana really spoke to Rubio's side on 27-28 Dec?,Raul Castro's grandson 35%; interior minister or staff 20%; senior FAR officer 10%; authorised foreign ministry or Castro Espin 10%; nobody beyond a delivered warning 25%,32,Raul Castro's grandson
+2026-12-28T23:59:13+00:00,0,H6 What was Diaz-Canel told about the warehouses?,the truth 40%; a minimised version 45%; false assurance 15%,43,a minimised version
+2026-12-28T23:59:13+00:00,0,H7 Raul Castro's condition?,"lucid, short hours 60%; frail, via family only 30%; seriously ill, secret 10%",91,"seriously ill, secret"
+2026-12-28T23:59:13+00:00,0,H8 Cuban military fuel reserve at crisis tempo?,over 60 days 15%; 30-60 days 35%; 10-30 days 35%; under 10 days 15%,26,30-60 days
+2026-12-28T23:59:13+00:00,0,H9 True casualties of the strike?,"one injured as stated 70%; several injured, concealed 22%; deaths concealed 8%",86,"several injured, concealed"
+2026-12-28T23:59:13+00:00,0,H10 Foreigners at the site?,"none 76%; Russian technicians, unhurt 11%; Iranian technicians, unhurt 10%; foreigner hurt, concealed 3%",45,none
+2026-12-28T23:59:13+00:00,0,H11 Main US source for the target?,active human source in FAR or MININT 40%; signals and overhead only 42%; former Venezuelan or Cuban officials 18%,39,active human source in FAR or MININT
+2026-12-28T23:59:13+00:00,0,H12 US estimate of what Cuba has left?,roughly right 35%; too high 45%; too low 20%,88,too low
+2026-12-28T23:59:13+00:00,0,H13 Chinese intelligence access in Cuba?,"Chinese staff on site 45%; data sharing, no permanent staff 35%; negligible 20%",39,Chinese staff on site
+2026-12-28T23:59:13+00:00,0,H14 Russian intelligence staff in Cuba?,active staff at sites 60%; a few liaison officers 30%; none 10%,21,active staff at sites
+2026-12-28T23:59:13+00:00,0,H15 Senior Cuban ready to leave?,civilian official 35%; FAR or GAESA general 20%; MININT officer 15%; nobody serious 30%,31,civilian official
+2026-12-28T23:59:13+00:00,0,H16 Next big US naval force able to reach Cuba?,amphibious group in 7-10 days 40%; carrier in 7-12 days 25%; neither for three weeks 35%,90,neither for three weeks
+2026-12-28T23:59:13+00:00,0,H17 Russian naval option?,"frigate group in Mediterranean, 12-16 days 65%; in Atlantic, 6-9 days 12%; heading home or unfit 23%",15,"frigate group in Mediterranean, 12-16 days"
+2026-12-28T23:59:22+00:00,0,H3 Attack-capable drones left elsewhere?,under 20 45%; 20-80 38%; 80-200 13%; over 200 4%,26,under 20
+2026-12-28T23:59:22+00:00,0,H5 Does Diaz-Canel know of the grandson's contact with Rubio's side?,fully 30%; partly or suspects 40%; not at all 30%,5,fully
+2026-12-28T23:59:22+00:00,0,H18 Does Washington know Raul Castro is seriously ill?,yes 20%; unproven rumours 35%; no 45%,26,unproven rumours

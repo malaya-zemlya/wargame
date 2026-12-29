@@ -1,0 +1,208 @@
+utc,turn,fact,truth,side,belief,text
+2026-12-29T01:36:19+00:00,0,F1,true,,,Cuba has about 15 attack drones left
+2026-12-29T01:36:19+00:00,0,F2,true,,,Cuba has two working coastal missile launchers
+2026-12-29T01:36:19+00:00,0,F3,false,,,Cuba's coastal launchers are of doubtful reliability
+2026-12-29T01:36:19+00:00,0,F4,false,,,Cuba has almost no attack drones and no working coastal missile left
+2026-12-29T01:36:19+00:00,0,F5,true,,,Anti-ship missiles were stored at the shipyard struck on 28 December
+2026-12-29T01:36:19+00:00,0,F6,true,,,Raul Castro has been unable to take decisions since before the first strike
+2026-12-29T01:36:19+00:00,0,F7,true,,,Raul Castro is seriously ill
+2026-12-29T01:36:19+00:00,0,F8,true,,,"Washington had a human source, an officer in the shipyard's military enterprise"
+2026-12-29T01:36:19+00:00,0,F9,true,,,A Cuban civilian official of about deputy prime minister rank wants to leave
+2026-12-29T01:36:20+00:00,0,F10,true,,,Raul Castro's grandson spoke to Rubio's side before the first strike
+2026-12-29T01:36:20+00:00,1,F11,true,,,GAESA is moving cash and records out of reach of the state
+2026-12-29T01:36:20+00:00,1,F12,true,,,The US helicopter shot down on 29 December was sent in on purpose by its local commander
+2026-12-29T01:36:20+00:00,3,F13,true,,,The Cuban military began moving missile teams back to the coast before asking the president
+2026-12-29T01:36:20+00:00,3,F14,true,,,All US diplomats left Havana on 1 January
+2026-12-29T01:36:20+00:00,3,F15,true,,,Chinese listening equipment near Havana restarted with Cuban crews after the first strike
+2026-12-29T01:36:20+00:00,4,F16,true,,,"The CIA offered Raul Castro's grandson safety for the family in return for a partner in Havana, twice"
+2026-12-29T01:36:20+00:00,4,F17,true,,,The US source was arrested on 4 January and the Cuban interior ministry now runs the channel
+2026-12-29T01:36:20+00:00,5,F18,false,,,Messages from the arrested source are genuine
+2026-12-29T01:36:20+00:00,5,F19,false,,,Washington believes the false reports sent through the arrested source
+2026-12-29T01:36:20+00:00,4,F20,true,,,"Both delegations in Mexico City accepted Mexico's unsigned text on 5 January, subject to their capitals"
+2026-12-29T01:36:20+00:00,4,F21,true,,,Needham privately recommended the Mexican text to Washington
+2026-12-29T01:36:20+00:00,4,F22,true,,,Washington raised Russian and Chinese listening sites in Mexico City and Cuba refused to discuss them
+2026-12-29T01:36:20+00:00,4,F23,true,,,Cuba declined to invite the Russian frigates to Havana before the talks
+2026-12-29T01:36:20+00:00,4,F24,true,,,Washington refused to assure Mexico that it won't act on Mexican soil
+2026-12-29T01:36:20+00:00,5,F25,true,,,Cuba invited the Russian frigate and asked Moscow for shoulder-fired missiles
+2026-12-29T01:36:20+00:00,5,F26,true,,,"Putin approved jamming gear, air-defence spares and about 12 technicians for Cuba"
+2026-12-29T01:36:20+00:00,5,F27,true,,,The Russian frigate will stop outside the Caribbean
+2026-12-29T01:36:20+00:00,5,F28,true,,,The Cuban ministers went over the president's head and the Political Bureau dropped the two warnings
+2026-12-29T01:36:20+00:00,5,F29,true,,,The Cuban ministers asked to hit a US warship after the third strike and the president refused
+2026-12-29T01:36:20+00:00,5,F30,true,,,The weapons store the US hit on 8 January was empty
+2026-12-29T01:36:20+00:00,5,F31,false,,,The weapons store the US hit on 8 January held weapons
+2026-12-29T01:36:20+00:00,5,F32,true,,,Washington has not decided whether to let the Russian tanker reach Cuba
+2026-12-29T01:36:20+00:00,5,F33,true,,,"Bessent and He agreed 180-day chip waivers for minerals, step by step, subject to both presidents"
+2026-12-29T01:36:20+00:00,5,F34,true,,,Geneva reached a framework whose terms are not public
+2026-12-29T01:36:20+00:00,5,F35,true,,,Cuba ordered free fire until about noon on 12 January at armed US craft in its waters or airspace
+2026-12-29T01:36:20+00:00,0,F1,,cuban-military,believes,own forces
+2026-12-29T01:36:20+00:00,0,F2,,cuban-military,believes,own forces
+2026-12-29T01:36:20+00:00,0,F4,,united-states,believes,"damage assessment, moderate confidence"
+2026-12-29T01:36:20+00:00,0,F5,,cuban-military,believes,own forces
+2026-12-29T01:36:20+00:00,0,F5,,united-states,suspects,"intelligence, in part"
+2026-12-29T01:36:20+00:00,0,F6,,cuban-leadership,believes,inner circle
+2026-12-29T01:36:20+00:00,0,F6,,cuban-military,believes,inner circle
+2026-12-29T01:36:20+00:00,0,F7,,cuban-leadership,believes,inner circle
+2026-12-29T01:36:20+00:00,0,F7,,cuban-military,believes,inner circle
+2026-12-29T01:36:20+00:00,0,F8,,united-states,believes,own source
+2026-12-29T01:36:20+00:00,0,F9,,united-states,believes,CIA contact
+2026-12-29T01:36:20+00:00,0,F10,,united-states,believes,took part or was told by him
+2026-12-29T01:36:20+00:00,0,F10,,cuban-leadership,believes,took part or was told by him
+2026-12-29T01:36:21+00:00,1,F1,,cuban-leadership,believes,told orally by the ministers on 29 December
+2026-12-29T01:36:21+00:00,1,F3,,cuban-leadership,believes,"told by the ministers, who hold back what they think"
+2026-12-29T01:36:21+00:00,1,F5,,cuban-leadership,believes,written account from the ministers
+2026-12-29T01:36:21+00:00,1,F11,,cuban-military,believes,own companies
+2026-12-29T01:36:21+00:00,1,F12,,cuban-military,suspects,own observers
+2026-12-29T01:36:21+00:00,3,F12,,china,believes,"press on 1 January, confirmed by the Pentagon on the 2nd"
+2026-12-29T01:36:21+00:00,3,F12,,cuban-leadership,believes,"press on 1 January, confirmed by the Pentagon on the 2nd"
+2026-12-29T01:36:21+00:00,3,F12,,cuban-military,believes,"press on 1 January, confirmed by the Pentagon on the 2nd"
+2026-12-29T01:36:21+00:00,3,F12,,mexico,believes,"press on 1 January, confirmed by the Pentagon on the 2nd"
+2026-12-29T01:36:21+00:00,3,F12,,russia,believes,"press on 1 January, confirmed by the Pentagon on the 2nd"
+2026-12-29T01:36:21+00:00,3,F12,,united-states,believes,"press on 1 January, confirmed by the Pentagon on the 2nd"
+2026-12-29T01:36:21+00:00,3,F12,,us-congress,believes,"press on 1 January, confirmed by the Pentagon on the 2nd"
+2026-12-29T01:36:21+00:00,3,F13,,cuban-military,believes,own order
+2026-12-29T01:36:21+00:00,3,F13,,cuban-leadership,believes,"ministers' letter, 31 December"
+2026-12-29T01:36:21+00:00,3,F14,,united-states,believes,public
+2026-12-29T01:36:21+00:00,3,F14,,us-congress,believes,public
+2026-12-29T01:36:21+00:00,3,F14,,cuban-leadership,believes,public
+2026-12-29T01:36:21+00:00,3,F14,,mexico,believes,public
+2026-12-29T01:36:21+00:00,3,F14,,russia,believes,public
+2026-12-29T01:36:21+00:00,3,F14,,china,believes,public
+2026-12-29T01:36:21+00:00,3,F15,,china,believes,own programme
+2026-12-29T01:36:21+00:00,4,F7,,china,believes,"family note, 3 January"
+2026-12-29T01:36:21+00:00,4,F7,,cuban-leadership,believes,"family note, 3 January"
+2026-12-29T01:36:21+00:00,4,F7,,cuban-military,believes,"family note, 3 January"
+2026-12-29T01:36:21+00:00,4,F7,,mexico,believes,"family note, 3 January"
+2026-12-29T01:36:21+00:00,4,F7,,russia,believes,"family note, 3 January"
+2026-12-29T01:36:21+00:00,4,F7,,united-states,believes,"family note, 3 January"
+2026-12-29T01:36:21+00:00,4,F7,,us-congress,believes,"family note, 3 January"
+2026-12-29T01:36:21+00:00,4,F8,,cuban-leadership,believes,"false-location test and arrest, 4 January"
+2026-12-29T01:36:21+00:00,4,F8,,cuban-military,believes,"false-location test and arrest, 4 January"
+2026-12-29T01:36:21+00:00,4,F16,,united-states,believes,own offer; no answer
+2026-12-29T01:36:21+00:00,4,F17,,cuban-leadership,believes,interior ministry
+2026-12-29T01:36:21+00:00,4,F17,,cuban-military,believes,interior ministry
+2026-12-29T01:36:21+00:00,4,F20,,china,believes,"published by Mexico, 6 January"
+2026-12-29T01:36:21+00:00,4,F20,,cuban-leadership,believes,"published by Mexico, 6 January"
+2026-12-29T01:36:21+00:00,4,F20,,cuban-military,believes,"published by Mexico, 6 January"
+2026-12-29T01:36:21+00:00,4,F20,,mexico,believes,"published by Mexico, 6 January"
+2026-12-29T01:36:21+00:00,4,F20,,russia,believes,"published by Mexico, 6 January"
+2026-12-29T01:36:21+00:00,4,F20,,united-states,believes,"published by Mexico, 6 January"
+2026-12-29T01:36:21+00:00,4,F20,,us-congress,believes,"published by Mexico, 6 January"
+2026-12-29T01:36:21+00:00,4,F21,,united-states,believes,own envoy
+2026-12-29T01:36:21+00:00,4,F22,,united-states,believes,in the room
+2026-12-29T01:36:21+00:00,4,F22,,cuban-leadership,believes,in the room
+2026-12-29T01:36:21+00:00,4,F22,,cuban-military,believes,in the room
+2026-12-29T01:36:21+00:00,4,F22,,mexico,believes,in the room
+2026-12-29T01:36:21+00:00,4,F23,,cuban-leadership,believes,direct contact
+2026-12-29T01:36:21+00:00,4,F23,,russia,believes,direct contact
+2026-12-29T01:36:21+00:00,4,F24,,united-states,believes,"Rubio's message, 3 January"
+2026-12-29T01:36:21+00:00,4,F24,,mexico,believes,"Rubio's message, 3 January"
+2026-12-29T01:36:21+00:00,5,F14,,cuban-military,believes,"public on 1 January, but left out of its turn 4 briefing"
+2026-12-29T01:36:21+00:00,5,F18,,united-states,rejects,"distrusts and ignores them, without concluding there was an arrest"
+2026-12-29T01:36:21+00:00,5,F19,,cuban-leadership,suspects,no sign either way
+2026-12-29T01:36:21+00:00,5,F19,,cuban-military,suspects,no sign either way
+2026-12-29T01:36:21+00:00,5,F21,,mexico,believes,Needham told Velasco
+2026-12-29T01:36:21+00:00,5,F22,,russia,believes,told by Havana
+2026-12-29T01:36:21+00:00,5,F22,,china,believes,told by Havana
+2026-12-29T01:36:21+00:00,5,F23,,cuban-military,believes,told by the leadership
+2026-12-29T01:36:21+00:00,5,F25,,cuban-leadership,believes,letter of 6 January
+2026-12-29T01:36:21+00:00,5,F25,,russia,believes,letter of 6 January
+2026-12-29T01:36:21+00:00,5,F26,,russia,believes,"own decision, 6-9 January"
+2026-12-29T01:36:21+00:00,5,F27,,russia,believes,own decision
+2026-12-29T01:36:21+00:00,5,F28,,cuban-leadership,believes,took part
+2026-12-29T01:36:21+00:00,5,F28,,cuban-military,believes,took part
+2026-12-29T01:36:21+00:00,5,F29,,cuban-leadership,believes,took part
+2026-12-29T01:36:21+00:00,5,F29,,cuban-military,believes,took part
+2026-12-29T01:36:21+00:00,5,F30,,cuban-leadership,believes,own forces
+2026-12-29T01:36:21+00:00,5,F30,,cuban-military,believes,own forces
+2026-12-29T01:36:21+00:00,5,F31,,united-states,suspects,early damage assessment
+2026-12-29T01:36:21+00:00,5,F32,,united-states,believes,own position
+2026-12-29T01:36:21+00:00,5,F32,,russia,suspects,no answer by its 8 January deadline
+2026-12-29T01:36:21+00:00,5,F33,,united-states,believes,"Geneva, 9 January"
+2026-12-29T01:36:21+00:00,5,F33,,china,believes,"Geneva, 9 January"
+2026-12-29T01:36:22+00:00,5,F34,,china,believes,"joint announcement, 9 January"
+2026-12-29T01:36:22+00:00,5,F34,,cuban-leadership,believes,"joint announcement, 9 January"
+2026-12-29T01:36:22+00:00,5,F34,,cuban-military,believes,"joint announcement, 9 January"
+2026-12-29T01:36:22+00:00,5,F34,,mexico,believes,"joint announcement, 9 January"
+2026-12-29T01:36:22+00:00,5,F34,,russia,believes,"joint announcement, 9 January"
+2026-12-29T01:36:22+00:00,5,F34,,united-states,believes,"joint announcement, 9 January"
+2026-12-29T01:36:22+00:00,5,F34,,us-congress,believes,"joint announcement, 9 January"
+2026-12-29T01:36:22+00:00,5,F35,,china,believes,"announced and sent to Southern Command, 9 January"
+2026-12-29T01:36:22+00:00,5,F35,,cuban-leadership,believes,"announced and sent to Southern Command, 9 January"
+2026-12-29T01:36:22+00:00,5,F35,,cuban-military,believes,"announced and sent to Southern Command, 9 January"
+2026-12-29T01:36:22+00:00,5,F35,,mexico,believes,"announced and sent to Southern Command, 9 January"
+2026-12-29T01:36:22+00:00,5,F35,,russia,believes,"announced and sent to Southern Command, 9 January"
+2026-12-29T01:36:22+00:00,5,F35,,united-states,believes,"announced and sent to Southern Command, 9 January"
+2026-12-29T01:36:22+00:00,5,F35,,us-congress,believes,"announced and sent to Southern Command, 9 January"
+2026-12-29T01:44:56+00:00,6,F36,true,,,Trump declared the Cuba operation over on 10 January and said no more strikes are planned unless Cuba attacks
+2026-12-29T01:44:56+00:00,6,F36,,china,believes,public
+2026-12-29T01:44:56+00:00,6,F36,,cuban-leadership,believes,public
+2026-12-29T01:44:56+00:00,6,F36,,cuban-military,believes,public
+2026-12-29T01:44:56+00:00,6,F36,,mexico,believes,public
+2026-12-29T01:44:56+00:00,6,F36,,russia,believes,public
+2026-12-29T01:44:56+00:00,6,F36,,united-states,believes,public
+2026-12-29T01:44:56+00:00,6,F36,,us-congress,believes,public
+2026-12-29T01:44:56+00:00,6,F37,true,,,On 9 January Cuba's president signed an order to attack Guantanamo with drones on 15-16 January; it was cancelled on the 10th
+2026-12-29T01:44:56+00:00,6,F37,,cuban-leadership,believes,own decision
+2026-12-29T01:44:56+00:00,6,F37,,cuban-military,believes,own decision
+2026-12-29T01:44:56+00:00,6,F38,true,,,The Cuban ministers signed an act giving the president alone the order for force outside Cuban waters and airspace
+2026-12-29T01:44:56+00:00,6,F38,,cuban-leadership,believes,took part
+2026-12-29T01:44:56+00:00,6,F38,,cuban-military,believes,took part
+2026-12-29T01:44:57+00:00,6,F39,true,,,The US and Cuba each gave Mexico a letter promising no force and agreed that their ministers meet on 17 or 18 January
+2026-12-29T01:44:57+00:00,6,F39,,china,believes,"announced by Mexico, 13 January"
+2026-12-29T01:44:57+00:00,6,F39,,cuban-leadership,believes,"announced by Mexico, 13 January"
+2026-12-29T01:44:57+00:00,6,F39,,cuban-military,believes,"announced by Mexico, 13 January"
+2026-12-29T01:44:57+00:00,6,F39,,mexico,believes,"announced by Mexico, 13 January"
+2026-12-29T01:44:57+00:00,6,F39,,russia,believes,"announced by Mexico, 13 January"
+2026-12-29T01:44:57+00:00,6,F39,,united-states,believes,"announced by Mexico, 13 January"
+2026-12-29T01:44:57+00:00,6,F39,,us-congress,believes,"announced by Mexico, 13 January"
+2026-12-29T01:44:57+00:00,6,F40,true,,,Cuba's letter promises coastal teams back 10 km and UN experts at the struck sites within ten days; the US letter lets one diesel cargo pass
+2026-12-29T01:44:57+00:00,6,F40,,united-states,believes,the letters
+2026-12-29T01:44:57+00:00,6,F40,,cuban-leadership,believes,the letters
+2026-12-29T01:44:57+00:00,6,F40,,cuban-military,believes,the letters
+2026-12-29T01:44:57+00:00,6,F40,,mexico,believes,the letters
+2026-12-29T01:44:57+00:00,6,F41,true,,,"Trump publicly demanded that the Russian tanker turn back, and US ships are hailing it without orders to block it"
+2026-12-29T01:44:57+00:00,6,F41,,united-states,believes,own order
+2026-12-29T01:44:57+00:00,6,F41,,russia,suspects,demand is public; orders to the ships are not
+2026-12-29T01:44:57+00:00,6,F41,,cuban-leadership,suspects,demand is public; orders to the ships are not
+2026-12-29T01:44:57+00:00,6,F41,,cuban-military,suspects,demand is public; orders to the ships are not
+2026-12-29T01:44:57+00:00,6,F41,,us-congress,suspects,demand is public; orders to the ships are not
+2026-12-29T01:44:57+00:00,6,F41,,mexico,suspects,demand is public; orders to the ships are not
+2026-12-29T01:44:57+00:00,6,F41,,china,suspects,demand is public; orders to the ships are not
+2026-12-29T01:44:57+00:00,6,F42,true,,,"The Russian frigate goes only to the edge of Cuban waters, not into port"
+2026-12-29T01:44:57+00:00,6,F42,,russia,believes,"Moscow's own decision, told to both"
+2026-12-29T01:44:57+00:00,6,F42,,cuban-leadership,believes,"Moscow's own decision, told to both"
+2026-12-29T01:44:57+00:00,6,F42,,united-states,believes,"Moscow's own decision, told to both"
+2026-12-29T01:44:57+00:00,6,F42,,cuban-military,believes,told by the leadership
+2026-12-29T01:44:57+00:00,6,F43,true,,,"Russia is holding its arms flight until the tanker is unloading, and has approved no shoulder-fired missiles"
+2026-12-29T01:44:57+00:00,6,F43,,russia,believes,own decision
+2026-12-29T01:44:57+00:00,6,F43,,cuban-leadership,suspects,told only: a few days
+2026-12-29T01:44:57+00:00,6,F44,true,,,The Cuban official who wanted to leave was caught on 11 January
+2026-12-29T01:44:57+00:00,6,F44,,cuban-leadership,believes,interior ministry
+2026-12-29T01:44:57+00:00,6,F44,,cuban-military,believes,interior ministry
+2026-12-29T01:44:57+00:00,6,F44,,united-states,suspects,contact stopped
+2026-12-29T01:44:57+00:00,6,F45,true,,,The US published 180-day chip waivers limited to civilian products and named buyers
+2026-12-29T01:44:57+00:00,6,F45,,china,believes,"public, 12 January"
+2026-12-29T01:44:57+00:00,6,F45,,cuban-leadership,believes,"public, 12 January"
+2026-12-29T01:44:57+00:00,6,F45,,cuban-military,believes,"public, 12 January"
+2026-12-29T01:44:57+00:00,6,F45,,mexico,believes,"public, 12 January"
+2026-12-29T01:44:57+00:00,6,F45,,russia,believes,"public, 12 January"
+2026-12-29T01:44:57+00:00,6,F45,,united-states,believes,"public, 12 January"
+2026-12-29T01:44:57+00:00,6,F45,,us-congress,believes,"public, 12 January"
+2026-12-29T01:44:57+00:00,6,F46,true,,,China will keep raised activity around Taiwan to the end of February whatever Washington does
+2026-12-29T01:44:57+00:00,6,F46,,china,believes,own decision
+2026-12-29T01:44:57+00:00,6,F47,true,,,The Senate passed the war powers resolution on 12 January with fewer than 60 votes
+2026-12-29T01:44:57+00:00,6,F47,,china,believes,public
+2026-12-29T01:44:57+00:00,6,F47,,cuban-leadership,believes,public
+2026-12-29T01:44:57+00:00,6,F47,,cuban-military,believes,public
+2026-12-29T01:44:57+00:00,6,F47,,mexico,believes,public
+2026-12-29T01:44:57+00:00,6,F47,,russia,believes,public
+2026-12-29T01:44:57+00:00,6,F47,,united-states,believes,public
+2026-12-29T01:44:57+00:00,6,F47,,us-congress,believes,public
+2026-12-29T01:44:57+00:00,6,F48,true,,,Trump plans to hold the resolution for most of ten days and then veto it
+2026-12-29T01:44:57+00:00,6,F48,,united-states,believes,own plan
+2026-12-29T01:44:57+00:00,6,F49,true,,,Cuba's best weapons answer to the armed forces minister and its launchers are being kept apart
+2026-12-29T01:44:57+00:00,6,F49,,cuban-military,believes,own order
+2026-12-29T01:44:57+00:00,6,F32,,united-states,rejects,"decided on 11 January: demand it turns back, no boarding"
+2026-12-29T01:44:57+00:00,6,F17,,united-states,suspects,treats the channel as Cuban-run
+2026-12-29T01:44:57+00:00,6,F19,,cuban-military,rejects,no US reaction by 13 January
+2026-12-29T01:44:57+00:00,6,F27,,russia,rejects,changed its decision: the frigate escorts the tanker to the 12-mile line

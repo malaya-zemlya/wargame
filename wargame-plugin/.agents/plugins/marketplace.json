@@ -1,0 +1,12 @@
+{
+  "name": "wargame-local",
+  "interface": { "displayName": "Wargame Local" },
+  "plugins": [
+    {
+      "name": "wargame",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

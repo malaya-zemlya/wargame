@@ -1,0 +1,45 @@
+utc,turn,question,odds,roll_1_100,result
+2026-12-28T23:59:12+00:00,0,H1 What was in the struck warehouses?,"small recon and light-attack drones 45%; plus long-range one-way attack drones or kits 30%; mostly ordinary goods, few drones 15%; also anti-ship missiles or torpedoes 10%",95,also anti-ship missiles or torpedoes
+2026-12-28T23:59:13+00:00,0,H2 How much was destroyed?,"most 60%; about half 25%; little, moved first 15%",29,most
+2026-12-28T23:59:13+00:00,0,H4 Who in Havana really spoke to Rubio's side on 27-28 Dec?,Raul Castro's grandson 35%; interior minister or staff 20%; senior FAR officer 10%; authorised foreign ministry or Castro Espin 10%; nobody beyond a delivered warning 25%,32,Raul Castro's grandson
+2026-12-28T23:59:13+00:00,0,H6 What was Diaz-Canel told about the warehouses?,the truth 40%; a minimised version 45%; false assurance 15%,43,a minimised version
+2026-12-28T23:59:13+00:00,0,H7 Raul Castro's condition?,"lucid, short hours 60%; frail, via family only 30%; seriously ill, secret 10%",91,"seriously ill, secret"
+2026-12-28T23:59:13+00:00,0,H8 Cuban military fuel reserve at crisis tempo?,over 60 days 15%; 30-60 days 35%; 10-30 days 35%; under 10 days 15%,26,30-60 days
+2026-12-28T23:59:13+00:00,0,H9 True casualties of the strike?,"one injured as stated 70%; several injured, concealed 22%; deaths concealed 8%",86,"several injured, concealed"
+2026-12-28T23:59:13+00:00,0,H10 Foreigners at the site?,"none 76%; Russian technicians, unhurt 11%; Iranian technicians, unhurt 10%; foreigner hurt, concealed 3%",45,none
+2026-12-28T23:59:13+00:00,0,H11 Main US source for the target?,active human source in FAR or MININT 40%; signals and overhead only 42%; former Venezuelan or Cuban officials 18%,39,active human source in FAR or MININT
+2026-12-28T23:59:13+00:00,0,H12 US estimate of what Cuba has left?,roughly right 35%; too high 45%; too low 20%,88,too low
+2026-12-28T23:59:13+00:00,0,H13 Chinese intelligence access in Cuba?,"Chinese staff on site 45%; data sharing, no permanent staff 35%; negligible 20%",39,Chinese staff on site
+2026-12-28T23:59:13+00:00,0,H14 Russian intelligence staff in Cuba?,active staff at sites 60%; a few liaison officers 30%; none 10%,21,active staff at sites
+2026-12-28T23:59:13+00:00,0,H15 Senior Cuban ready to leave?,civilian official 35%; FAR or GAESA general 20%; MININT officer 15%; nobody serious 30%,31,civilian official
+2026-12-28T23:59:13+00:00,0,H16 Next big US naval force able to reach Cuba?,amphibious group in 7-10 days 40%; carrier in 7-12 days 25%; neither for three weeks 35%,90,neither for three weeks
+2026-12-28T23:59:13+00:00,0,H17 Russian naval option?,"frigate group in Mediterranean, 12-16 days 65%; in Atlantic, 6-9 days 12%; heading home or unfit 23%",15,"frigate group in Mediterranean, 12-16 days"
+2026-12-28T23:59:22+00:00,0,H3 Attack-capable drones left elsewhere?,under 20 45%; 20-80 38%; 80-200 13%; over 200 4%,26,under 20
+2026-12-28T23:59:22+00:00,0,H5 Does Diaz-Canel know of the grandson's contact with Rubio's side?,fully 30%; partly or suspects 40%; not at all 30%,5,fully
+2026-12-28T23:59:22+00:00,0,H18 Does Washington know Raul Castro is seriously ill?,yes 20%; unproven rumours 35%; no 45%,26,unproven rumours
+2026-12-29T00:27:34+00:00,1,A1 Grandson's call to Rubio's side,before 09:00 on 29 Dec 85%; later on 29 Dec 12%; fails 3%,56,before 09:00 on 29 Dec
+2026-12-29T00:27:34+00:00,1,A2 Trump after the call,keeps to script 55%; boasts Cuba wants a deal 33%; public deadline or says leaders leaving 12%,18,keeps to script
+2026-12-29T00:27:46+00:00,1,A3 Contact details reach the press (Trump kept to script),yes 16%; no 84%,21,no
+2026-12-29T00:27:46+00:00,1,A4 US evidence released 29 Dec,"drones shown, experts doubt threat to US 55%; weak or old images 25%; persuasive, missile visible 20%",78,weak or old images
+2026-12-29T00:27:46+00:00,1,A5 Military incident,"none 90%; stray or unclear fire, no US dead 8%; US deaths 2%",100,US deaths
+2026-12-29T00:27:46+00:00,1,A6 Raul Castro's health,unchanged 84%; worse 11%; dies 5%,65,unchanged
+2026-12-29T00:27:46+00:00,1,A7 Is his illness still secret,held 78%; Washington gets solid evidence 16%; public rumour 6%,45,held
+2026-12-29T00:27:46+00:00,1,A8 The US source,not suspected 72%; on a short list 24%; arrested 4%,52,not suspected
+2026-12-29T00:27:46+00:00,1,A9 The official who wants to leave,still waiting 76%; reaches a third country 12%; stopped 12%,43,still waiting
+2026-12-29T00:27:46+00:00,1,A10 War Powers report,"by 20:00 on 29 Dec 80%; later, before 02:00 on 30 Dec 14%; misses deadline 6%",6,by 20:00 on 29 Dec
+2026-12-29T00:27:46+00:00,1,A11 Republican sceptics' letter,two or three sign 47%; four or more sign 33%; falls apart 20%,69,four or more sign
+2026-12-29T00:27:46+00:00,1,A12 First US embassy departures,"charter leaves 72%; delayed, nobody hurt 24%; confrontation or injury 4%",44,charter leaves
+2026-12-29T00:27:46+00:00,1,A13 Cuba's power grid,usual cuts 86%; large regional failure 9%; nationwide collapse 5%,48,usual cuts
+2026-12-29T00:27:46+00:00,1,A14 Air China flight and the 17 staff,"leaves unnoticed 55%; leaves, US intelligence notices 22%; cancelled or late 23%",28,leaves unnoticed
+2026-12-29T00:27:46+00:00,1,A15 Mexico's joint statement,three or four partners 45%; one or two partners 40%; none in time 15%,43,three or four partners
+2026-12-29T00:28:13+00:00,1,B1 When the incident happens,28 Dec 19:00 to 29 Dec 09:00 34%; 29 Dec 09:00 to midnight 37%; 30 Dec 00:00 to 12:00 29%,51,29 Dec 09:00 to midnight
+2026-12-29T00:28:13+00:00,1,B2 What happened,"Cuban ground fire hits US aircraft 40%; shooting at sea 25%; Guantanamo fence line 20%; US aircraft accident, Cuban fire suspected 15%",29,Cuban ground fire hits US aircraft
+2026-12-29T00:28:14+00:00,1,B3 US dead,one or two 60%; three to five 30%; six or more 10%,39,one or two
+2026-12-29T00:28:14+00:00,1,B4 Where it happened,"outside Cuban territory 25%; disputed, near the line 45%; inside Cuban territory 30%",90,inside Cuban territory
+2026-12-29T00:28:14+00:00,1,B5 What Washington can prove after two hours,Cuban fire confirmed 65%; still unclear 35%,68,still unclear
+2026-12-29T00:28:14+00:00,1,B6 Cuba tells Southern Command it was not ordered,within an hour 55%; later than two hours 45%,2,within an hour
+2026-12-29T00:28:31+00:00,1,"B7 Hour of the incident, 29 Dec",09:00-14:00 33%; 14:00-19:00 33%; 19:00-24:00 34%,64,14:00-19:00
+2026-12-29T00:28:31+00:00,1,B8 Why the helicopter was inside Cuban territory,position error 45%; helping people in trouble at sea 25%; flown close on purpose by a local commander 30%,99,flown close on purpose by a local commander
+2026-12-29T00:28:31+00:00,1,B9 US dead,one 50%; two 50%,70,two
+2026-12-29T00:28:31+00:00,1,B10 Survivors after two hours,recovered by US forces 42%; in Cuban hands 35%; missing at sea 23%,98,missing at sea
+2026-12-29T00:29:16+00:00,1,B11 Had the first embassy charter left before 17:00 on 29 Dec,yes 35%; no 65%,80,no
