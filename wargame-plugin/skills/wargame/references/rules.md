@@ -39,6 +39,7 @@ Players are language models, and they tend to be more careful and conciliatory t
 - **Brief both sides of the pressure.** Give rivals, hardliners, allies, media and polls that push for action as much space as reasons to wait. Include only what is true in the game.
 - **Roll major decisions on force.** For using, widening, holding or cancelling force, the player gives options with odds. If the odds don't fit the leader's record, in either direction, say so and ask once for new ones before rolling, never after. Then roll and tell the player the result, which it must carry out. This doesn't apply to standing orders already given: let those run.
 - **Check for drift.** After each turn, compare moves with each side's triggers and with what the other sides expected. If every side keeps choosing restraint, or every side keeps escalating, look for the cause in your briefings and tell the user.
+- **Players should outthink each other.** Each move predicts what the others will do and how they will answer, and uses it. If a move ignores an obvious reply, ask once how the leader expects the others to respond, without hinting at what they are doing. Predictions are private: never pass one on, and never let one shape your odds or another side's briefing. After the turn, note which were right. A wrong one stays wrong until that side sees the evidence.
 - **Don't overcorrect.** Restraint that serves a leader is realistic. Past results stand unless the user overrules them.
 
 ## Adjudication

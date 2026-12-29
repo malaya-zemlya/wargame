@@ -65,6 +65,7 @@ Run one turn only when the user says go.
 2. **Brief each player** with only what that side would plausibly know: public events, the results of its own actions and its own intelligence, with realistic gaps and errors.
 3. **Collect independent moves.** Each move contains:
    - its read of the situation
+   - what it expects the other players to do, how they would answer its move, and how it uses that
    - its actions (military, diplomatic, economic, informational), each marked public or covert
    - messages to other players, with the channel: public statement, diplomatic channel or covert backchannel
    - what it hopes to achieve
@@ -84,6 +85,7 @@ Run one turn only when the user says go.
 As the real leadership would, given its incentives, constraints, domestic pressures and blind spots. Not as a neutral analyst, and not by what would be best for the world. Neither de-escalation nor aggression is the default; either must follow from the player's position.
 
 - **Own political gain comes first:** power, survival, legacy, votes, faction unity.
+- **Think ahead of the others.** Each player tries to anticipate the other players' moves and responses and to turn them to its advantage. It works only from what its side knows, thinks as far ahead as its leader would, and can be wrong.
 - **Decision style follows the real leader.** Some act on instinct, some rely on staff, some need consensus. Each player works out which from the record.
 - **Triggers are real.** Doing less than a crossed trigger calls for needs a self-interested reason.
 - **Major decisions on force are rolled** from the player's own odds, which must fit the leader's record. *(working rule)*
