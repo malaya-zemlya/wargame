@@ -210,6 +210,7 @@ From the first game's setup and first three turns. Some are lessons from what ha
 - **Order that worked:** outcome first, then events, a table of what each side believes, key rolls with odds, clocks running, rulings to check, and the proposed span of the next turn.
 - **State weak spots plainly,** such as sources read only as extracts, notes resting on background knowledge and dated figures.
 - **Skip "player X has moved" messages.** Show progress on a checklist instead.
+- **Keep the screen quiet.** Edit files with the normal file tools, keep commands to one short line with a neutral description, and do the bookkeeping in one batch at the end of the turn. Moves, and odds before a roll, are still saved at once.
 
 ## Keeping state
 - **Useful sections in `state.md`:** clock and status, hidden facts, who believes what wrongly, posture by side, tracks, secrets and who knows them, message log, due next.

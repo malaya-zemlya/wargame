@@ -10,6 +10,7 @@
   game.py validate SCENARIO
   game.py fact SCENARIO TURN "statement" [--false | --open]
   game.py learn SCENARIO TURN FACT SIDES believes|suspects|rejects "how"
+  game.py record SCENARIO TURN FILE
   game.py known SCENARIO [SIDE] [--since TURN]
   game.py rename-player SCENARIO OLD NEW
   game.py question SCENARIO "outcome question" "answer" "answer" ...
@@ -21,13 +22,18 @@
 Outcome questions are fixed before play and answered once per game and once per quick run.
 Quick runs live in game/SCENARIO/explore/BATCH/run-N/ and never touch the game's own records.
 
+record enters many ledger lines at once. Each line of FILE is one fact or learn command
+without the scenario and turn; "last" means the fact above it. Lines starting with # are notes:
+  fact "Red has two launchers"
+  learn last red believes "own forces"
+
 The ledger (fact, learn, known) is hidden from players. SIDES is "all" or notes filenames
 without .md, separated by commas. A side that believes a --false statement is wrong about it.
 
 A roll is identified by its turn and question: asking again returns the logged result.
 """
 from pathlib import Path
-import argparse, csv, datetime, math, os, re, secrets, shutil, sys
+import argparse, csv, datetime, math, os, re, secrets, shlex, shutil, sys
 
 TEMPLATES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "templates")
 HEADER = ["utc", "turn", "question", "odds", "roll_1_100", "result"]
@@ -427,6 +433,59 @@ def cmd_learn(a):
     print(f"{a.fact}: {', '.join(chosen)} {a.belief}")
 
 
+def cmd_record(a):
+    path = existing(a.root, a.scenario)
+    if not os.path.isfile(a.file):
+        sys.exit(f"no file {a.file}; nothing recorded")
+    with open(a.file, encoding="utf-8") as f:
+        lines = f.read().splitlines()
+    facts, _, bad = ledger_in(path)
+    known, sides, todo, last = dict(facts), sides_in(path), [], None
+    by_text = {same(r["text"]): (number, r["truth"]) for number, r in facts.items()}
+    # Check every line before writing any, so a mistake never leaves half a turn recorded.
+    for n, line in enumerate(lines, 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        try:
+            words = shlex.split(line)
+        except ValueError:
+            bad.append(f"line {n}: the quotes don't match")
+            continue
+        flags = [w for w in words if w in ("--false", "--open")]
+        plain = [w for w in words if w not in flags]
+        if plain[:1] == ["fact"] and len(plain) == 2 and plain[1].strip() and len(flags) < 2:
+            text, truth = " ".join(plain[1].split()), flags[0][2:] if flags else "true"
+            last, old = by_text.get(same(text), (None, truth))
+            if old != truth:
+                bad.append(f"line {n}: {last} already records this as {old}")
+            if last is None:
+                last = f"F{len(known) + 1}"
+                known[last], by_text[same(text)] = {"turn": a.turn}, (last, truth)
+                todo.append([a.turn, last, truth, "", "", text])
+        elif plain[:1] == ["learn"] and len(plain) == 5 and not flags:
+            _, fact, who, belief, how = plain
+            fact = last if fact == "last" else fact
+            chosen = sides if who == "all" else [s.strip() for s in who.split(",")]
+            wrong = [s for s in chosen if s not in sides]
+            if fact not in known or int(known[fact]["turn"]) > a.turn:
+                bad.append(f"line {n}: no such fact by turn {a.turn}")
+            if wrong or not chosen:
+                bad.append(f"line {n}: no such side: {', '.join(wrong) or 'none'}")
+            if belief not in ("believes", "suspects", "rejects") or not how.strip():
+                bad.append(f"line {n}: say believes, suspects or rejects, then how it was learned")
+            todo += [[a.turn, fact, "", s, belief, " ".join(how.split())] for s in chosen]
+        else:
+            bad.append(f"line {n}: not a fact or learn line")
+    now = {tuple(r[k] for k in LEDGER[1:]) for r in rows_in(path, "ledger.csv", LEDGER)[0]}
+    if bad:
+        sys.exit("; ".join(bad) + "; nothing recorded")
+    # Running the same file again adds nothing.
+    todo = [row for row in todo if tuple(str(x) for x in row) not in now]
+    if todo:
+        add_rows(path, "ledger.csv", LEDGER, todo)
+    print(f"{sum(not r[3] for r in todo)} fact(s) and {sum(bool(r[3]) for r in todo)} belief(s) recorded")
+
+
 def cmd_known(a):
     path = existing(a.root, a.scenario)
     facts, beliefs, bad = ledger_in(path)
@@ -632,6 +691,9 @@ def main():
     c.add_argument("scenario", type=name); c.add_argument("turn", type=turn_number); c.add_argument("fact")
     c.add_argument("sides"); c.add_argument("belief", choices=["believes", "suspects", "rejects"])
     c.add_argument("how"); c.set_defaults(run=cmd_learn)
+    c = s.add_parser("record", help="enter many ledger lines from a file, all or none")
+    c.add_argument("scenario", type=name); c.add_argument("turn", type=turn_number); c.add_argument("file")
+    c.set_defaults(run=cmd_record)
     c = s.add_parser("known", help="show who has what, or one side's view and what it lacks")
     c.add_argument("scenario", type=name); c.add_argument("side", nargs="?")
     c.add_argument("--since", type=turn_number, help="mark what the side learned from this turn on")

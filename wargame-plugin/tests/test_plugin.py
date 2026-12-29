@@ -272,6 +272,27 @@ class WargameTest(unittest.TestCase):
                             ("Bash", "python3 other/game.py questions example"), ("Grep", ""), ("SendMessage", "")):
             self.assertEqual(check(tool, value), "deny", value)
 
+    def test_record_is_all_or_nothing(self):
+        for side in ("red", "blue"):
+            (self.folder / f"notes/{side}.md").write_text(side)
+        self.game("fact", "example", "0", "Old fact")
+        batch = self.folder / "turns/ledger-1.txt"
+        good = ('# turn 1\n\nfact "Red\'s ship sailed"\nlearn last red,blue believes "public"\n'
+                'fact "Red has no fuel" --false\nlearn last blue suspects "rumour"\nlearn F1 all believes "leak"\n')
+        for bad in ('learn last green believes "x"', 'fact', 'fact "a" --false --open', 'learn F9 red believes "x"',
+                    'learn F1 red knows "x"', 'fact "open quote', 'fact "Old fact" --false', 'roll "x"'):
+            batch.write_text(good + bad + "\n")
+            self.game("record", "example", "1", str(batch), ok=False)
+        batch.write_text('learn last red believes "no fact above"')
+        self.game("record", "example", "1", str(batch), ok=False)
+        self.assertEqual(len((self.folder / "ledger.csv").read_text().splitlines()), 2)
+        batch.write_text(good)
+        self.assertIn("2 fact(s) and 5 belief(s)", self.game("record", "example", "1", str(batch)))
+        self.assertIn("0 fact(s) and 0 belief(s)", self.game("record", "example", "1", str(batch)))
+        self.assertIn("F3 [false] Red has no fuel", self.game("known", "example", "blue"))
+        self.assertIn("F2 Red's ship sailed", self.game("known", "example", "red"))
+        self.game("snapshot", "example", "0", ok=False)  # the ledger holds turn 1 lines
+
     def test_claude_hook(self):
         def check(tool, path, agent="wargame:player", agent_id="test"):
             request = dict(agent_type=agent, agent_id=agent_id, tool_name=tool,

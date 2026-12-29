@@ -12,7 +12,7 @@ Only after the user says go for this turn. Include any event they inject or ruli
 7. **Adjudicate** under the rules, writing odds and reasons in the turn file before each roll. Start each question with a short ID, such as "Q3 Does the convoy arrive?", and copy it exactly if you run the command again: `game.py` then returns the logged result instead of rolling. Two different decisions need two different questions.
 8. **Go back to a player mid-turn only if** new information would arrive before an irreversible step, the leader could plausibly act on it, and standing orders don't settle it. Apply the same test to every side and to escalatory news as well as calming news. Each return is an extra chance to back down, so log which way it pushed, and report it as a ruling to check. Don't cut a turn short to stop a standing order from running.
 9. **Write the headlines** in the turn file, as "Headlines" below says.
-10. **Record.** Update the ledger, as "The ledger" below says. Finish the turn file, update every section of `state.md`, set the turn file's status to "complete", then run `game.py snapshot SCENARIO <n>`. It refuses a turn that isn't marked complete or that contains later records. Fix the cause; never mark an unfinished turn complete to get past it.
+10. **Record, in one batch.** Until now, save only what a crash would lose: the briefings, each move as it arrives, and the odds before each roll. Write the odds for a group of rolls together where later ones don't depend on earlier results. Now do the rest in as few steps as you can: enter the ledger from one file, as "The ledger" below says, finish the turn file, update every section of `state.md`, set the turn file's status to "complete", then run `game.py snapshot SCENARIO <n>`. It refuses a turn that isn't marked complete or that contains later records. Fix the cause; never mark an unfinished turn complete to get past it.
 11. **Report and stop.** Use this order, and keep it short:
    - the headlines
    - the outcome in one or two sentences, and the game date
@@ -49,6 +49,7 @@ After each turn, write 8 to 12 headlines as news agencies around the world would
 ## The ledger
 `ledger.csv` records who learned what, when and how. Players never see it. It backs up `state.md`; it doesn't replace it.
 
+- **Enter a whole turn at once.** Write the lines to `turns/ledger-<n>.txt` and run `game.py record SCENARIO <n> game/SCENARIO/turns/ledger-<n>.txt`. It checks every line first and records all or none. Each line is `fact "statement"` or `learn last blue,red believes "how"`, where `last` is the fact above it. The single commands below are for changes in between, such as before a briefing.
 - **Record a fact** with `game.py fact SCENARIO <n> "statement"`, which prints its ID. Write one dated, checkable statement. Use `--false` for an untrue statement that some side believes, and `--open` if the truth isn't settled.
 - **Record who has it** with `game.py learn SCENARIO <n> F12 SIDES believes|suspects|rejects "how"`. SIDES is `all` for public events, or names such as `blue,red`. The latest line for a side counts, so record a changed mind as a new line.
 - **Record a side's own secrets too,** including what one part of a government hides from another.

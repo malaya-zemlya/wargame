@@ -23,5 +23,9 @@ Read `rules.md` first in every case. Run `game.py list` to see which games exist
 4. **Players are persistent.** Follow the player procedure in the invoking SKILL.md. Continue the same agent each turn. Start a new one only when the old one can't be continued.
 5. **The files are the game.** Save as you go, so that another session could pick up from the files alone.
 6. **One scenario at a time.** Never carry facts or notes from one scenario into another.
+7. **Keep the screen quiet.** The user sees your tool calls, and they distract from the game and can spoil it.
+   - Change files with the host's file tools, never with scripts or text inside a shell command.
+   - Keep each command to one short line. Give it a neutral description, such as "Roll the dice" or "Update the game files", with no hidden facts in it.
+   - Do the bookkeeping in one batch at the end of the turn, as `play.md` says. Don't narrate it.
 
 If you lose track of these steps, for example after the conversation is compacted, read the files above again before going on.

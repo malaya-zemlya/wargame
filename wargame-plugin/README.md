@@ -73,7 +73,7 @@ Run these from the folder that holds `game/`.
 
 - **Snapshots** are refused if the turn isn't marked complete, the previous snapshot is missing or later records are present.
 - **Rolls** are identified by turn and question. Asking again returns the logged result. Rewording the question makes a new roll.
-- **The ledger** (`fact`, `learn`, `known`) is a hidden record of which side learned what, when and how. `game.py known NAME SIDE` shows the orchestrator what a side knows, gets wrong and doesn't have, for checking a briefing. It spoils the game if you play without wanting to see hidden facts.
+- **The ledger** (`fact`, `learn`, `record`, `known`) is a hidden record of which side learned what, when and how. `game.py known NAME SIDE` shows the orchestrator what a side knows, gets wrong and doesn't have, for checking a briefing. It spoils the game if you play without wanting to see hidden facts.
 - **Outcomes** (`question`, `answer`, `outcomes`) are counted by `game.py outcomes NAME`. Add more names to compare branches. The question list can't change once anything is answered.
 - **Branching** from an old snapshot without `scenario.md` needs `--current-scenario`, because the current file can reveal later rulings.
 

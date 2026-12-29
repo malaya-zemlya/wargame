@@ -1,6 +1,6 @@
 {
   "name": "wargame",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Run turn-based conflict scenarios with separate player agents, logged dice and resumable games.",
   "author": { "name": "Wargame plugin author" },
   "keywords": ["wargame", "simulation", "scenario", "multi-agent"],
