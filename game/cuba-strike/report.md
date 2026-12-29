@@ -1,5 +1,7 @@
 # Final report: US strike on Cuba
 
+> **A work of generative fiction.** Only the strike of 28 December 2026 was reported. Everything after that evening is invented, including what real people do here.
+
 Ten turns, 28 December 2026 to 21 February 2027. **Ending: unresolved.** The strike did not stay a one-off. After an agreed calm of three weeks it became an open-ended US air campaign. No side landed troops, and no US and Russian forces fought.
 
 ## Timeline

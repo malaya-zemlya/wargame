@@ -1,5 +1,7 @@
 # The US–Cuban Conflict of 2026–27
 
+> **A work of generative fiction.** Only the strike of 28 December 2026 was reported. Everything after that evening is invented, including what real people do here.
+
 The conflict between the United States and Cuba began with a single air strike in December 2026 and grew, within eight weeks, into an open-ended air campaign. Neither government had planned a long war. Each step followed from an attempt to answer the last one without appearing weak.
 
 ## Origins
