@@ -144,7 +144,7 @@ To run a turn, say "go".
 ## Which dice script
 | Game | Script |
 |---|---|
-| Started by hand (so far only `taiwan1`) | `tools/roll.py`, even if the plugin resumes it |
+| Started by hand | `tools/roll.py`, even if the plugin resumes it |
 | Created by the plugin | `wargame-plugin/scripts/game.py roll` |
 
 Both take the same arguments after the script name or `roll`, and write the same `rolls.csv` format.
