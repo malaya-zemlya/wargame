@@ -26,7 +26,7 @@ claude plugin install wargame@wargame-local
 Start a new session in the folder where you want to keep your games, then type:
 
 ```
-/wargame "A blockades B in 2028"
+/wargame "Oceania blockades Eastasia in 2028"
 ```
 
 The [plugin README](wargame-plugin/README.md) covers Codex, all commands and the limits on secrecy between players.
